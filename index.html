@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#aaa79f" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Warayut</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Kanit:wght@600&family=Sarabun:wght@400;600&display=swap"
+    />
+    <link rel="preload" as="image" href="assets/hero-sheet.webp" />
+    <link rel="preload" as="image" href="assets/mascot.webp" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --spacing: var(--u);
+        --font-kanit: "Kanit", sans-serif;
+        --font-sarabun: "Sarabun", sans-serif;
+        --font-stamp: "Courier Prime", ui-monospace, monospace;
+        --color-ink: #1c1c1c;
+        --color-cream: #f2efe8;
+        --color-orange: #f26316;
+        --color-coal: #1e1e1e;
+        --color-slate: #3b4a5c;
+        --text-name: calc(var(--u) * 34);
+        --text-label: calc(var(--u) * 20);
+        --text-desc: calc(var(--u) * 13);
+        --text-stamp: calc(var(--u) * 14);
+        --text-foot: calc(var(--u) * 11);
+      }
+    </style>
+    <link rel="stylesheet" href="style.css" />
+    <script src="data-store.js" defer></script>
+    <script src="icons.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+
+  <body class="flex min-h-dvh flex-col overflow-x-hidden font-sarabun text-ink antialiased">
+    <main class="relative mx-auto flex w-(--col) flex-1 flex-col">
+      <!-- top collage: grid paper, sun, clouds, stamp, mascot, name, contact buttons -->
+      <!-- the artwork is absolute; only the contact row is in flow (top 366), so a second row of buttons pushes the sheet down -->
+      <header class="relative shrink-0 pt-366 pb-24">
+        <img src="assets/hero-sheet.webp" alt="" class="in-drop absolute left-0 top-0 h-404 w-393 max-w-none select-none" draggable="false" />
+        <div class="drift absolute left-12 top-214 w-118" aria-hidden="true">
+          <img src="assets/cloud-1.webp" alt="" class="in-fade w-full max-w-none soft-shadow" style="--d: 0.3s" />
+        </div>
+        <div class="drift slow absolute left-302 top-20 w-92" aria-hidden="true">
+          <img src="assets/cloud-2.webp" alt="" class="in-fade w-full max-w-none soft-shadow" style="--d: 0.35s" />
+        </div>
+        <img src="assets/tape-1.webp" alt="" class="in-fade absolute left-1 top-39 h-24 w-78 max-w-none -rotate-38" style="--d: 0.45s" />
+        <img src="assets/tape-2.webp" alt="" class="in-fade absolute left-312 top-30 h-24 w-78 max-w-none rotate-34" style="--d: 0.5s" />
+        <svg class="bob absolute left-186 top-76 h-24 w-38" viewBox="0 0 38 24" fill="none" stroke="#1c1c1c" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M2 7c2-3 4.5-3 6.5 0 2-3 4.5-3 6.5 0" />
+          <path d="M21 17c1.6-2.4 3.6-2.4 5.2 0 1.6-2.4 3.6-2.4 5.2 0" />
+        </svg>
+        <p id="stamp" class="in-pop absolute left-36 top-74 w-80 -rotate-10 whitespace-pre-line text-center font-stamp text-stamp font-bold leading-[1.12] text-slate/85" style="--d: 0.6s"></p>
+        <div class="in-rise absolute left-131 top-96 h-246 w-240 rotate-4" style="--d: 0.25s">
+          <img src="assets/mascot.webp" alt="" class="float size-full max-w-none select-none soft-shadow" draggable="false" />
+        </div>
+        <h1
+          class="in-slap absolute left-1/2 top-304 h-51 -translate-x-1/2 rotate-1 whitespace-nowrap px-22 font-kanit text-name leading-51 font-semibold text-cream"
+          style="--d: 0.45s"
+        >
+          <!-- shadow sits on its own layer: a drop-shadow on the text's own box hides the text in Chrome -->
+          <span class="strip-black paper-shadow absolute inset-0" aria-hidden="true"></span>
+          <span id="name" class="relative"></span>
+        </h1>
+        <nav id="socials" aria-label="ช่องทางติดต่อ" class="relative flex min-h-44 flex-wrap justify-center gap-14 px-24"></nav>
+      </header>
+
+      <!-- the link sheet: one straight page taped at the corners -->
+      <section class="in-rise relative mx-18 w-357 shrink-0" style="--d: 0.7s" aria-label="ลิงก์">
+        <div class="sheet-paper absolute inset-0" aria-hidden="true"></div>
+        <ul id="links" class="relative min-h-60"></ul>
+        <img src="assets/tape-3.webp" alt="" class="absolute -left-32 -top-12 h-20 w-56 max-w-none -rotate-38" />
+        <img src="assets/tape-4.webp" alt="" class="absolute left-333 -top-12 h-20 w-56 max-w-none rotate-38" />
+      </section>
+
+      <div class="min-h-14 flex-1" aria-hidden="true"></div>
+    </main>
+
+    <!-- ground with the tree and the cat asleep on the bench -->
+    <footer class="in-fade relative h-176 w-full shrink-0" style="--d: 0.2s">
+      <div class="ground-edge absolute inset-x-0 top-106 h-16"></div>
+      <div class="ground-body absolute inset-x-0 top-120 bottom-0"></div>
+      <div class="absolute inset-y-0 left-1/2 w-(--col) -translate-x-1/2">
+        <img src="assets/tree.webp" alt="" class="absolute -left-16 top-6 h-104 w-82 max-w-none soft-shadow" />
+        <img src="assets/bench-cat.webp" alt="" class="absolute left-252 top-42 h-68 w-132 max-w-none soft-shadow" />
+        <p id="footer" class="absolute inset-x-0 top-136 text-center text-foot text-[#ebe8e1]"></p>
+      </div>
+    </footer>
+  </body>
+</html>

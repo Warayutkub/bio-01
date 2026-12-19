@@ -1,0 +1,109 @@
+/* The page is drawn on a 393 x 852 grid (the Figma frame). 1 design px = var(--u),
+   which is also Tailwind's --spacing, so `top-304` means 304 design px at any width. */
+:root {
+  --col: min(100vw, 440px);
+  --u: calc(var(--col) / 393);
+}
+@media (min-width: 640px) {
+  /* on a computer, fit the whole collage in one screen */
+  :root { --col: max(340px, min(440px, calc(100dvh * 393 / 852))); }
+}
+
+html,
+body {
+  background-color: #aaa79f;
+}
+body {
+  background-image:
+    url(assets/grain.png),
+    radial-gradient(60% 38% at 18% 26%, rgb(255 255 255 / 0.07), transparent 70%),
+    radial-gradient(55% 40% at 86% 64%, rgb(0 0 0 / 0.06), transparent 70%),
+    radial-gradient(70% 30% at 40% 92%, rgb(255 255 255 / 0.05), transparent 70%);
+  background-blend-mode: soft-light, normal, normal, normal;
+  background-size: 180px 180px, 100% 100%, 100% 100%, 100% 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* paper pieces */
+.paper-shadow { filter: drop-shadow(calc(var(--u) * 2) calc(var(--u) * 4) calc(var(--u) * 4) rgb(0 0 0 / 0.3)); }
+.soft-shadow { filter: drop-shadow(calc(var(--u) * 1.5) calc(var(--u) * 3) calc(var(--u) * 3) rgb(0 0 0 / 0.28)); }
+.sheet-paper {
+  background:
+    url(assets/sheet.webp) top left / 100% auto no-repeat,
+    linear-gradient(#efece3, #efece3) 0 calc(var(--u) * 40) / 100% 100% no-repeat;
+  filter: drop-shadow(calc(var(--u) * 2) calc(var(--u) * 4) calc(var(--u) * 5) rgb(0 0 0 / 0.32));
+}
+.strip-black { background: url(assets/strip-black.webp) center / 100% 100% no-repeat; }
+.chip-orange { background: url(assets/chip-orange.webp) center / 100% 100% no-repeat; }
+.chip-black { background: url(assets/chip-black.webp) center / 100% 100% no-repeat; }
+.dot {
+  background-image: url(assets/grain.png);
+  background-size: 90px 90px;
+  background-blend-mode: soft-light;
+}
+.ground-edge {
+  background: url(assets/ground-edge.webp) top center / calc(var(--u) * 1600) 100% repeat-x;
+  filter: drop-shadow(0 calc(var(--u) * -2) calc(var(--u) * 3) rgb(0 0 0 / 0.22));
+}
+.ground-body {
+  background-color: #7b7872;
+  background-image: url(assets/grain.png);
+  background-size: 180px 180px;
+  background-blend-mode: soft-light;
+}
+
+/* dashed divider between link rows, same dash as the paper art (5 on, 4 off) */
+.row + .row::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--u) * 16);
+  right: calc(var(--u) * 16);
+  top: 0;
+  height: calc(var(--u) * 1.2);
+  background: repeating-linear-gradient(90deg, rgb(28 28 28 / 0.27) 0 calc(var(--u) * 5), transparent calc(var(--u) * 5) calc(var(--u) * 9));
+}
+
+/* links that have no url yet */
+.is-empty { opacity: 0.45; cursor: not-allowed; }
+
+/* hover / press feedback */
+.social, .row-chip, .row-arrow, .row-link {
+  transition: translate 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), scale 0.35s cubic-bezier(0.3, 1.4, 0.5, 1),
+    rotate 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.25s ease;
+}
+@media (hover: hover) {
+  a.social:hover { translate: 0 calc(var(--u) * -3); scale: 1.07; }
+  a.row-link:hover { background-color: rgb(28 28 28 / 0.04); }
+  a.row-link:hover .row-chip { rotate: -10deg; scale: 1.07; }
+  a.row-link:hover .row-arrow { translate: calc(var(--u) * 3) calc(var(--u) * -3); }
+}
+a.social:active { scale: 0.93; }
+a.row-link:active { background-color: rgb(28 28 28 / 0.07); }
+a:focus-visible { outline: calc(var(--u) * 2) solid #f26316; outline-offset: calc(var(--u) * 3); border-radius: calc(var(--u) * 6); }
+
+/* entrance + slow idle motion (pieces are laid on the table one by one) */
+@media (prefers-reduced-motion: no-preference) {
+  .in-drop, .in-rise, .in-slap, .in-pop, .in-fade {
+    animation-duration: 0.85s;
+    animation-fill-mode: backwards;
+    animation-delay: var(--d, 0s);
+  }
+  .in-drop { animation-name: in-drop; animation-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1); }
+  .in-rise { animation-name: in-rise; animation-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1); }
+  .in-slap { animation-name: in-slap; animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1); }
+  .in-pop { animation-name: in-pop; animation-duration: 0.5s; animation-timing-function: cubic-bezier(0.3, 1.6, 0.5, 1); }
+  .in-fade { animation-name: in-fade; animation-duration: 1.2s; animation-timing-function: ease; }
+
+  .drift { animation: drift 18s ease-in-out infinite alternate; }
+  .drift.slow { animation-duration: 24s; animation-direction: alternate-reverse; }
+  .bob { animation: bob 4.5s ease-in-out infinite alternate; }
+  .float { animation: float 6s ease-in-out infinite alternate; }
+}
+@keyframes in-drop { from { opacity: 0; translate: 0 calc(var(--u) * -22); scale: 0.985; } }
+@keyframes in-rise { from { opacity: 0; translate: 0 calc(var(--u) * 18); } }
+@keyframes in-slap { from { opacity: 0; scale: 1.28; } }
+@keyframes in-pop { from { opacity: 0; scale: 0.4; } }
+@keyframes in-fade { from { opacity: 0; } }
+@keyframes drift { to { translate: calc(var(--u) * 9) 0; } }
+@keyframes bob { to { translate: 0 calc(var(--u) * -3); } }
+@keyframes float { to { translate: 0 calc(var(--u) * -3.5); } }
