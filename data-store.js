@@ -24,23 +24,22 @@ window.BIOLINK = {
   name: "Warayut",
 
   // ข้อความในตราปั๊ม (\n = ขึ้นบรรทัดใหม่) ใช้ภาษาอังกฤษสั้นๆ จะพอดีวงที่สุด
-  stamp: "DESIGN\n& CODE",
+  stamp: "Life\n& Work",
 
   // ช่องทางติดต่อ: ปุ่มกลมใต้ชื่อ
   socials: [
-    { icon: "facebook", label: "เฟซบุ๊ก", url: "" },
-    { icon: "instagram", label: "อินสตาแกรม", url: "" },
-    { icon: "line", label: "ไลน์", url: "" },
-    { icon: "tiktok", label: "ติ๊กต็อก", url: "" },
+    { icon: "instagram", label: "IG", url: "https://www.instagram.com/wryt_fl/" },
+    { icon: "line", label: "Line", url: "https://line.me/ti/p/UfLGPzb0dS" },
+    { icon: "tiktok", label: "TikTok", url: "https://www.tiktok.com/@wara.bun" },
   ],
 
   // ลิงก์บนแผ่นกระดาษ
   links: [
-    { icon: "grid", title: "ผลงาน", desc: "รวมงานออกแบบและเว็บที่เคยทำ", url: "" },
-    { icon: "github", title: "กิตฮับ", desc: "โค้ดและโปรเจกต์ส่วนตัว", url: "" },
-    { icon: "bag", title: "รับงาน", desc: "ดูคิวว่างและจองงาน", url: "https://rubngan.ouanglom.men" },
+    { icon: "bag", title: "จ้างงาน", desc: "ดูคิวว่างและจองงาน", url: "https://rubngan.ouanglom.men" },
+    { icon: "grid", title: "ผลงาน", desc: "ผลงานที่ทำมา", url: "https://rubngan.ouanglom.men/works" },
+    { icon: "github", title: "GitHub", desc: "โค้ดและโปรเจกต์ส่วนตัว", url: "https://github.com/Warayutkub" },
   ],
 
   // ข้อความท้ายหน้า
-  footer: "© 2026 warayut",
+  footer: "© 2026 warayut - warayut.bunrattanang.fluk@gmail.com",
 };
